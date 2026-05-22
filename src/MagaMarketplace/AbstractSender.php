@@ -13,6 +13,7 @@ abstract class AbstractSender
     const METHOD_GET = 'GET';
     const METHOD_POST = 'POST';
     const METHOD_PUT = 'PUT';
+    const METHOD_PATCH = 'PATCH';
     const METHOD_DELETE = 'DELETE';
 
     /**
@@ -144,6 +145,9 @@ abstract class AbstractSender
                 break;
             case self::METHOD_PUT:
                 $http = \Httpful\Request::put($this->url);
+                break;
+            case self::METHOD_PATCH:
+                $http = \Httpful\Request::patch($this->url);
                 break;
             case self::METHOD_DELETE:
                 $http = \Httpful\Request::delete($this->url);
